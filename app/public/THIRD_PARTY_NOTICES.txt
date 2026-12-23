@@ -1,18 +1,45 @@
 SKNY LABS — PLUTO CONTROL
 Third-Party Notices — build SKNY-WEB-20261222.1
 
-The SKNY wordmark and geometric RF/waveform icon are original assets created for this application. No authentic SKNY logo asset was available in the supplied workspace.
+OFFICIAL BRAND ASSETS
 
-OPEN-SOURCE COMPONENTS
+The official horizontal SKNY RF / SKNY Labs logo and square SKNY RF emblem were supplied by the application owner. Original branding remains attributable to SKNY Labs. These assets and their derived uses are described in the repository NOTICE and assets/branding/README.md. No third-party photographs, stock artwork, or externally sourced brand marks are included.
 
-React and React DOM — MIT License
-Vite — MIT License
-Tailwind CSS — MIT License
-Radix UI primitives — MIT License
-Lucide React icons — ISC License
-IBM Plex Sans and IBM Plex Mono — SIL Open Font License 1.1
-@radix-ui/react-dialog — MIT License
+BROWSER-REFERENCE RUNTIME AND UI COMPONENTS
 
-License texts supplied by the installed packages are included in ./licenses/ where available. Additional transitive dependencies retain their respective notices in the package manager metadata and installed package files.
+The following declared licenses apply to direct dependencies recorded in app/package.json and app/package-lock.json. Copyright remains with each project's authors and contributors.
 
-No third-party photographs, stock artwork, or externally sourced brand marks are used.
+MIT License:
+- React and React DOM
+- Radix UI primitives, including @radix-ui/react-dialog
+- @hookform/resolvers
+- clsx, cmdk, date-fns, embla-carousel-react, input-otp, and next-themes
+- react-day-picker, react-hook-form, react-resizable-panels, and react-router
+- recharts, sonner, tailwind-merge, vaul, and zod
+
+Apache License 2.0:
+- class-variance-authority
+
+ISC License:
+- Lucide React icons; portions derived from Feather also carry the included MIT notice
+
+SIL Open Font License 1.1:
+- IBM Plex Sans and IBM Plex Mono, distributed through Fontsource packages
+
+BROWSER-REFERENCE BUILD AND DEVELOPMENT COMPONENTS
+
+MIT License:
+- Vite and @vitejs/plugin-react
+- Tailwind CSS, tailwindcss-animate, tw-animate-css, PostCSS, and Autoprefixer
+- ESLint, @eslint/js, eslint-plugin-react-hooks, eslint-plugin-react-refresh, and typescript-eslint
+- @types/node, @types/react, @types/react-dom, and globals
+
+Apache License 2.0:
+- TypeScript
+
+ISC License:
+- kimi-plugin-inspect-react
+
+LICENSE TEXTS AND TRANSITIVE DEPENDENCIES
+
+License texts supplied by installed packages are included in ./licenses/ where available, including React, React DOM, Vite, Tailwind CSS, Radix Dialog, Lucide, and IBM Plex. Additional direct and transitive dependencies retain their respective copyright and license notices in package manager metadata and installed package files. The browser reference is not embedded in the native WPF executable or its Windows packages.

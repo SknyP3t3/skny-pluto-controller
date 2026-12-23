@@ -8,6 +8,17 @@ APPLICATION SOURCE AND LICENSE
 Repository: local source repository only; no public repository URL has been established.
 Application open-source license: not yet established. No public-release rights are implied by this notice file.
 
+PLUTOSDR, LIBIIO, AND SDRANGEL ECOSYSTEM ACKNOWLEDGEMENTS
+Analog Devices ADALM-PLUTO / PlutoSDR is an active-learning hardware platform by Analog Devices and its contributors. The analogdevicesinc/plutosdr-fw firmware combines components under multiple open-source licenses; those components retain their respective copyright and license notices. See https://github.com/analogdevicesinc/plutosdr-fw.
+
+libiio is developed primarily by Analog Devices with open-source contributors. The library uses GNU LGPL-2.1-or-later; utilities and examples use GNU GPL-2.0-or-later, with certain files carrying other notices as documented upstream. See https://github.com/analogdevicesinc/libiio.
+
+SDRangel is an open-source SDR and signal-analysis application by f4exb and its contributors, licensed under GNU GPL-3.0. See https://github.com/f4exb/sdrangel.
+
+SKNY RF is a unified, user-friendly interface that streamlines setup and common workflows, making these powerful tools more approachable and reducing the learning curve for new users. It complements them and does not replace them. This build does not redistribute PlutoSDR firmware, SDRangel, or libiio; it has no native libiio adapter and does not connect to or control those projects at runtime.
+
+SatDump, noaa-apt, dump1090, readsb, Inspectrum, and other external programs named in preset descriptions remain the work of their respective authors and contributors under their respective licenses. They are not bundled or launched by this build.
+
 OPEN-SOURCE RUNTIME COMPONENTS
 Microsoft .NET 8 Runtime and Windows Presentation Foundation — MIT License.
 Copyright (c) .NET Foundation and contributors.
@@ -19,9 +30,14 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 PACKAGING AND DEVELOPMENT TOOLS
-Inno Setup — Inno Setup License. Used as a build tool; its installer support is subject to its own license. See https://jrsoftware.org/isinfo.php.
-xUnit.net — Apache License 2.0 and other included xUnit licenses. Test-only dependency; not shipped in the application package.
+Inno Setup — Copyright (C) Jordan Russell; portions Copyright (C) Martijn Laan; Inno Setup License. Used as a build tool; its installer support is subject to its own license. See https://jrsoftware.org/isinfo.php.
+xUnit.net and xunit.runner.visualstudio — Apache License 2.0; Copyright (C) .NET Foundation and contributors. Test-only dependencies; not shipped in the application package.
+Microsoft.NET.Test.Sdk / Microsoft Test Platform — MIT License; Copyright (c) Microsoft Corporation. Test-only dependency; not shipped in the application package.
+coverlet.collector — MIT License; coverlet contributors. Test-only dependency; not shipped in the application package.
 Microsoft Windows SDK components retain their respective notices.
+
+VALIDATION TOOLS
+Python, Pillow, psutil, pywin32, and pywinauto support local validation and screenshot automation. They remain the work of their respective authors and contributors under their respective licenses. These development and validation dependencies are not redistributed as application runtime components.
 
 FONTS
 The native interface references Segoe UI and Consolas as operating-system fonts. Font files are not redistributed by this application.

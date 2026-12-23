@@ -16,6 +16,8 @@ Native build: `SKNY-WPF-20261222.1`
 
 The primary Windows deliverable is a genuine C#/.NET 8 WPF application with native XAML controls, an MVVM structure, and a self-contained win-x64 Release build. It does not use WebView2, Electron, a browser shortcut, or a remote service.
 
+SKNY RF provides a unified, user-friendly workspace that streamlines setup and common workflows, making powerful PlutoSDR, SDRangel, and external RF analysis tools more approachable and reducing the learning curve for new users. It complements those tools rather than replacing them.
+
 Implemented locally:
 
 - Graphite SKNY instrument interface using the official horizontal SKNY RF / SKNY Labs logo and square emblem, with violet and magenta brand accents.
@@ -47,7 +49,7 @@ The Inno Setup installer provides per-user `asInvoker` installation, Start Menu 
 
 ## Build and test
 
-Prerequisites for a source build are the .NET 8 SDK, Inno Setup 7, and Python with the UI automation dependencies used by the validation scripts. `tools/build-native.ps1` uses workspace-local tools when present and otherwise resolves `dotnet` and `ISCC.exe` from PATH.
+Prerequisites for a source build are the .NET 8 SDK, Inno Setup 7, and Python with `pywinauto`, `pywin32`, `psutil`, and `Pillow` for the validation scripts. `tools/build-native.ps1` uses workspace-local tools when present and otherwise resolves `dotnet` and `ISCC.exe` from PATH.
 
 Run from the workspace root:
 
@@ -104,5 +106,7 @@ Native diagnostic exports contain application/build details, runtime and display
 No public repository URL or application open-source license has been established. No public-release rights are implied.
 
 Original SKNY RF branding remains attributable to SKNY Labs. A software open-source license does not automatically grant permission to use the SKNY name or logos to imply endorsement, affiliation, or an official derivative release. See `../NOTICE` and `../assets/branding/README.md`; this notice does not restrict normal use of the open-source code.
+
+PlutoSDR, libiio, SDRangel, their contributors, and all other referenced open-source projects retain their respective attribution and licenses. SKNY RF is a unified interface that complements these powerful tools and makes common workflows more approachable. The current native build does not bundle or hardware-integrate PlutoSDR firmware, libiio, SDRangel, or external decoders. Full acknowledgements are in `../NOTICE` and the native/browser third-party notices.
 
 See `app/native/SKNY.PlutoControl/THIRD_PARTY_NOTICES.txt` for redistributed runtime notices.

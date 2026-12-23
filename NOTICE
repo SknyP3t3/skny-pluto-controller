@@ -1,6 +1,10 @@
 SKNY LABS — PLUTO CONTROL
 Copyright © 2026 SKNY Labs
 
+PROJECT PURPOSE
+
+SKNY RF is a unified, user-friendly Windows interface that streamlines setup and common workflows. It is intended to make powerful RF tools more approachable and reduce the learning curve for new users. It complements PlutoSDR, SDRangel, and external analysis or decoding tools; it does not replace them or imply that their underlying software is inferior.
+
 OFFICIAL BRAND ASSETS
 
 The horizontal SKNY RF / SKNY Labs logo and square SKNY RF emblem are official brand assets supplied for SKNY Pluto Control. Original branding remains attributable to SKNY Labs.
@@ -9,6 +13,51 @@ Any software open-source license does not automatically grant permission to use 
 
 The authoritative originals, derivative information, integrity hashes, and complete brand-asset notice are in assets/branding/README.md. This notice does not add restrictions to normal use of the open-source code.
 
-THIRD-PARTY SOFTWARE
+PLUTOSDR, LIBIIO, AND SDRANGEL ECOSYSTEM ACKNOWLEDGEMENTS
 
-Native runtime and development-tool notices are in app/native/SKNY.PlutoControl/THIRD_PARTY_NOTICES.txt. Browser-reference notices are in app/public/THIRD_PARTY_NOTICES.txt.
+Analog Devices ADALM-PLUTO / PlutoSDR — hardware and active-learning platform by Analog Devices and its contributors. PlutoSDR and ADALM-PLUTO names and marks remain attributable to their respective owner.
+Project: https://www.analog.com/en/resources/evaluation-hardware-and-software/evaluation-boards-kits/adalm-pluto.html
+
+PlutoSDR firmware — the analogdevicesinc/plutosdr-fw project combines firmware, HDL, Linux, U-Boot, Buildroot, and other components under multiple open-source licenses. Each component retains its own copyright and license notices.
+Project and license information: https://github.com/analogdevicesinc/plutosdr-fw
+
+libiio — developed primarily by Analog Devices with open-source contributors. The library is licensed under GNU LGPL-2.1-or-later; utilities and examples are licensed separately under GNU GPL-2.0-or-later, and certain files carry other notices as documented upstream.
+Project and license information: https://github.com/analogdevicesinc/libiio
+
+SDRangel — an open-source SDR and signal-analysis application by f4exb and its contributors, licensed under GNU GPL-3.0. SDRangel is referenced as an optional external demodulation and analysis workflow.
+Project and license information: https://github.com/f4exb/sdrangel
+
+SKNY Pluto Control does not redistribute PlutoSDR firmware, SDRangel, or libiio. The current native build has no native libiio adapter and does not connect to or control these projects at runtime.
+
+SatDump, noaa-apt, dump1090, readsb, Inspectrum, and any other external programs named in preset descriptions remain the work of their respective authors and contributors and retain their respective licenses. They are optional external tools, are not bundled or launched by this build, and are not claimed as SKNY RF capabilities.
+
+NATIVE RUNTIME, PACKAGING, AND TEST COMPONENTS
+
+Microsoft .NET 8 Runtime and Windows Presentation Foundation — MIT License; Copyright (c) .NET Foundation and contributors. The self-contained Windows packages include .NET runtime files under their applicable notices.
+
+Inno Setup — Copyright (C) Jordan Russell; portions Copyright (C) Martijn Laan; Inno Setup License. Used to build the Windows installer.
+Project and license information: https://jrsoftware.org/isinfo.php
+
+xUnit.net and xunit.runner.visualstudio — Apache License 2.0; Copyright (C) .NET Foundation and contributors. Test-only dependencies.
+
+Microsoft.NET.Test.Sdk / Microsoft Test Platform — MIT License; Copyright (c) Microsoft Corporation. Test-only dependency.
+
+coverlet.collector — MIT License; coverlet contributors. Test-only dependency.
+
+Complete native notices, including the .NET MIT license text, are in app/native/SKNY.PlutoControl/THIRD_PARTY_NOTICES.txt.
+
+BROWSER-REFERENCE COMPONENTS
+
+The retained React/TypeScript reference interface uses React, React DOM, Vite, Tailwind CSS, Radix UI, Lucide, IBM Plex fonts, TypeScript, ESLint, and the other direct dependencies declared in app/package.json. Their declared licenses include MIT, Apache-2.0, ISC, and SIL OFL-1.1. These projects and their contributors retain all applicable copyright and license notices.
+
+See app/public/THIRD_PARTY_NOTICES.txt, app/public/licenses/, app/package.json, and app/package-lock.json for component and license details. The browser reference is not embedded in the native WPF executable.
+
+VALIDATION TOOLS
+
+Python, Pillow, psutil, pywin32, and pywinauto support local validation and screenshot automation. They remain the work of their respective authors and contributors under their respective licenses. They are development and validation dependencies, not application runtime components redistributed in the native packages.
+
+No third-party photographs or stock artwork are included. Microsoft Windows SDK components and Windows system fonts retain their respective notices; Segoe UI and Consolas font files are not redistributed by this application.
+
+APPLICATION SOURCE LICENSE
+
+No public repository URL or application open-source license has been established. No public-release rights are implied by this source snapshot. Third-party acknowledgements do not grant or change rights in SKNY branding or any third-party project.

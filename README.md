@@ -6,6 +6,8 @@
 
 The Windows application is a genuine C#/.NET 8 WPF implementation with an MVVM structure, native spectrum and waterfall rendering, persistent receiver configuration and custom presets, diagnostics, and explicit simulated-TX safeguards. It is not a WebView2, Electron, or browser-wrapper application.
 
+SKNY RF is a unified, user-friendly interface that streamlines setup and common workflows. It brings configuration, mission presets, visualization, safeguards, and diagnostics into one coherent workspace, making powerful RF tools more approachable and reducing the learning curve for new users. It complements PlutoSDR, SDRangel, and external analysis or decoding tools; it does not replace them.
+
 ## Status
 
 - Version: 0.1.0 (`0.1.0.0`)
@@ -30,6 +32,12 @@ python tools/validate-native-packages.py
 ```
 
 Generated packages are written to `artifacts/` and are excluded from source history. The executable and installer are unsigned.
+
+## Open-source acknowledgements
+
+PlutoSDR and libiio are developed by Analog Devices and open-source contributors; SDRangel is developed by f4exb and its contributors. SKNY RF respects and complements these projects. PlutoSDR firmware components carry multiple licenses, libiio uses LGPL-2.1-or-later with separately licensed utilities/examples, and SDRangel uses GPL-3.0. They are not bundled or hardware-integrated in this build.
+
+The native runtime, packaging and test tools, browser-reference dependencies, optional external tools, and validation libraries are credited in `NOTICE`, the native third-party notices, and the browser-reference notices. Their authors and contributors retain all applicable copyright and license notices.
 
 ## Official branding
 

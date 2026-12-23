@@ -13,4 +13,8 @@
 - Replaced the earlier application emblem with the authoritative SKNY RF icon for the executable, window, taskbar, Start Menu, installer, and uninstaller.
 - Added violet and magenta brand accents while retaining electric-cyan spectrum rendering and explicit text/icon safety states.
 
+### Documentation
+
+- Documented the unified SKNY RF workflow and added respectful PlutoSDR, libiio, SDRangel, runtime, tooling, and browser-reference acknowledgements with their applicable licenses.
+
 No public release or annotated release tag has been created.
