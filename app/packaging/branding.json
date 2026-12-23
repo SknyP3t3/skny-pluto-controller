@@ -8,7 +8,7 @@
   "buildIdentifier": "SKNY-WEB-20261222.1",
   "windowsExecutableName": "SKNY.PlutoControl.exe",
   "windowsInstallerName": "SKNY-Pluto-Control-Setup.exe",
-  "applicationIcon": "../public/skny-icon.svg",
+  "applicationIcon": "../../assets/branding/skny-rf-app-icon.ico",
   "diagnosticPrefix": "SKNY-Pluto-Control-diagnostics-",
   "status": "Retained browser reference frontend. The genuine native WPF application and Windows packages are built from app/native and the workspace packaging sources."
 }

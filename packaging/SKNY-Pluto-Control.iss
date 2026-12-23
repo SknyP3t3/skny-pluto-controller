@@ -28,6 +28,7 @@ PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=
 OutputDir=..\artifacts
 OutputBaseFilename=SKNY-Pluto-Control-Setup
+; Inno Setup applies this icon to the combined setup/uninstall executable.
 SetupIconFile=..\app\native\SKNY.PlutoControl\Assets\SknyLabs.ico
 UninstallDisplayName={#AppName}
 UninstallDisplayIcon={app}\{#AppExe}

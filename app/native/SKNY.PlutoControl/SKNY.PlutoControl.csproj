@@ -23,7 +23,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="Assets\SknyLabs.png" />
+    <Resource Include="Assets\SknyRfWide.png" />
     <Resource Include="Assets\SknyLabs.ico" />
     <Content Include="THIRD_PARTY_NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\..\NOTICE" Link="NOTICE" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\..\assets\branding\README.md" Link="BRAND_NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

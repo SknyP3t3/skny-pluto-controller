@@ -1,3 +1,5 @@
+![SKNY RF — SKNY Labs.](../assets/branding/skny-rf-wide.png)
+
 # SKNY Pluto Control
 
 **SKNY LABS — PLUTO CONTROL**
@@ -16,7 +18,7 @@ The primary Windows deliverable is a genuine C#/.NET 8 WPF application with nati
 
 Implemented locally:
 
-- Graphite SKNY instrument interface using the supplied square SKNY Labs artwork.
+- Graphite SKNY instrument interface using the official horizontal SKNY RF / SKNY Labs logo and square emblem, with violet and magenta brand accents.
 - DrawingContext spectrum and WriteableBitmap waterfall, explicitly identified as simulated.
 - Receiver defaults of 2437 MHz, 4 MS/s, 4 MHz bandwidth, and 40 dB manual gain, with validated configuration controls.
 - OBSERVE, IDENTIFY, MAP, and EXPERIMENT mission categories, searchable presets, and persistent custom RX presets.
@@ -73,12 +75,13 @@ Configuration and presets are written atomically. Recording is not implemented; 
 - `app/native/SKNY.PlutoControl/`: WPF application, MVVM services, native rendering, branding resources, and notices.
 - `app/native/SKNY.PlutoControl.Tests/`: xUnit tests.
 - `packaging/`: Inno Setup script and derived installer artwork.
-- `assets/source/download.png`: supplied square SKNY Labs artwork; used without substitution or regeneration.
+- `assets/branding/`: authoritative official SKNY RF originals, derived PNG/ICO/social assets, integrity hashes, and brand-asset notice.
+- `assets/source/sknyrf_logo_wide.jpg` and `assets/source/sknyrf_logo_circle.jpg`: untouched workspace copies of the supplied source images.
 - `tools/build-native.ps1`: restore, build, test, publish, and package driver.
 - `tools/validate-native-ui.py` and `tools/validate-native-packages.py`: acceptance drivers.
 - `app/src/` and `app/public/`: retained React/TypeScript browser reference implementation.
 
-The native interface uses Segoe UI and Consolas from Windows. Its layout, graphite palette, controls, mission organization, and cyan rendering follow the browser reference, but it uses the explicitly supplied square artwork rather than the browser’s earlier generated branding.
+The native interface uses Segoe UI and Consolas from Windows. Its layout, graphite palette, controls, mission organization, and cyan rendering follow the browser reference. The official horizontal SKNY RF logo and square emblem replace the earlier placeholder branding, with violet and magenta accents derived from the supplied artwork.
 
 ## Browser reference
 
@@ -92,8 +95,14 @@ npm run dev -- --host 127.0.0.1 --port 7100
 
 Build it with `npm run build`. Its build identifier is `SKNY-WEB-20261222.1`. Browser presets use localStorage rather than the native per-user JSON stores.
 
-## Privacy, licensing, and notices
+## Privacy
 
 Native diagnostic exports contain application/build details, runtime and display information, simulated configuration/state, recent events, and optional reproduction notes. The external hardware profile is excluded unless explicitly selected. No network credentials or board serial number are included.
 
-See `app/native/SKNY.PlutoControl/THIRD_PARTY_NOTICES.txt` for redistributed runtime notices and branding attribution. No public repository URL or application open-source license has been established; no public-release rights are implied.
+## License and brand notice
+
+No public repository URL or application open-source license has been established. No public-release rights are implied.
+
+Original SKNY RF branding remains attributable to SKNY Labs. A software open-source license does not automatically grant permission to use the SKNY name or logos to imply endorsement, affiliation, or an official derivative release. See `../NOTICE` and `../assets/branding/README.md`; this notice does not restrict normal use of the open-source code.
+
+See `app/native/SKNY.PlutoControl/THIRD_PARTY_NOTICES.txt` for redistributed runtime notices.

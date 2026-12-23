@@ -20,6 +20,7 @@ import win32clipboard
 import win32gui
 import win32process
 import psutil
+from PIL import ImageGrab
 
 stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
 out = ROOT / "validation"
@@ -125,12 +126,19 @@ def launch(width=1280, height=720):
     process = subprocess.Popen([str(exe)], cwd=exe.parent, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     application = Application(backend="uia").connect(process=process.pid, timeout=25)
     window = application.window(title_re="SKNY LABS.*PLUTO CONTROL")
-    window.wait("visible enabled ready", timeout=25)
-    time.sleep(1.2)
+    window.wait("visible", timeout=25)
     win32gui.SetWindowPos(window.handle, 0, 0, 0, width, height, 0x0004)
-    time.sleep(0.6)
+    if width == 1920:
+        capture("native-startup-official-branding.png")
+    time.sleep(1.2)
+    window.wait("visible enabled ready", timeout=25)
     window.set_focus()
     check(f"native launch {width}x{height}", process.poll() is None and window.is_visible())
+    check("official main-window branding", "SKNY RF — SKNY Labs" in all_text())
+    if width == 1280:
+        taskbar_shot = shots / "native-taskbar-official-branding.png"
+        ImageGrab.grab().save(taskbar_shot)
+        result["screenshots"].append(str(taskbar_shot))
 
 
 def close_main():
@@ -275,6 +283,7 @@ try:
 
     select("About")
     check("about branding and version visible", "0.1.0" in all_text() and "SKNY-WPF-20261222.1" in all_text())
+    check("official About branding and attribution", "SKNY RF — SKNY Labs" in all_text() and "Developed by SKNY Labs" in all_text())
     check("capability register distinguishes simulation", "Simulated, not hardware I/O" in all_text() and "Previously hardware-validated externally" in all_text())
     capture("native-about-1280x720.png")
 

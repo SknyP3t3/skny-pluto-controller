@@ -19,6 +19,9 @@
         <Color x:Key="MutedColor">#FF81939C</Color>
         <Color x:Key="PaperColor">#FFE5ECEF</Color>
         <Color x:Key="CyanColor">#FF23D9E8</Color>
+        <Color x:Key="VioletColor">#FF7318E8</Color>
+        <Color x:Key="MagentaColor">#FFE8009D</Color>
+        <Color x:Key="SilverColor">#FFD8DDE5</Color>
         <Color x:Key="GreenColor">#FF35D99A</Color>
         <Color x:Key="AmberColor">#FFE6B450</Color>
         <Color x:Key="RedColor">#FFEF625F</Color>
@@ -31,6 +34,9 @@
         <SolidColorBrush x:Key="Muted" Color="{StaticResource MutedColor}" />
         <SolidColorBrush x:Key="Paper" Color="{StaticResource PaperColor}" />
         <SolidColorBrush x:Key="Cyan" Color="{StaticResource CyanColor}" />
+        <SolidColorBrush x:Key="Violet" Color="{StaticResource VioletColor}" />
+        <SolidColorBrush x:Key="Magenta" Color="{StaticResource MagentaColor}" />
+        <SolidColorBrush x:Key="Silver" Color="{StaticResource SilverColor}" />
         <SolidColorBrush x:Key="Green" Color="{StaticResource GreenColor}" />
         <SolidColorBrush x:Key="Amber" Color="{StaticResource AmberColor}" />
         <SolidColorBrush x:Key="Red" Color="{StaticResource RedColor}" />

@@ -13,13 +13,13 @@
     </Window.Resources>
     <Grid>
     <DockPanel>
-        <Border DockPanel.Dock="Top" Height="66" Background="{StaticResource Surface}" BorderBrush="{StaticResource Border}" BorderThickness="0,0,0,1">
+        <Border DockPanel.Dock="Top" Height="66" Background="{StaticResource Surface}" BorderBrush="{StaticResource Magenta}" BorderThickness="0,0,0,1">
             <Grid Margin="18,0,24,0">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                 <Button Style="{StaticResource QuietButton}" Command="{Binding NavigateCommand}" CommandParameter="Console" HorizontalAlignment="Left" Padding="0" AutomationProperties.Name="SKNY Pluto Control home">
                     <StackPanel Orientation="Horizontal">
-                        <Image Source="pack://application:,,,/Assets/SknyLabs.png" Width="40" Height="40" Stretch="Uniform" />
-                        <Border BorderBrush="{StaticResource Border}" BorderThickness="1,0,0,0" Margin="16,4,16,4" />
+                        <Image Source="pack://application:,,,/Assets/SknyRfWide.png" Width="112" Height="58" Stretch="Uniform" AutomationProperties.Name="SKNY RF — SKNY Labs" />
+                        <Border BorderBrush="{StaticResource Violet}" BorderThickness="1,0,0,0" Margin="12,4,14,4" />
                         <StackPanel VerticalAlignment="Center"><TextBlock Text="PLUTO CONTROL" FontSize="13" FontWeight="SemiBold" /><TextBlock Text="RF CONTROL &amp; EXPERIMENTATION" Style="{StaticResource Kicker}" FontSize="9" Margin="0,3,0,0" /></StackPanel>
                     </StackPanel>
                 </Button>
@@ -78,8 +78,8 @@
     </DockPanel>
         <Border x:Name="StartupOverlay" Background="{StaticResource Graphite}" AutomationProperties.Name="SKNY startup screen">
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Image Source="pack://application:,,,/Assets/SknyLabs.png" Width="104" Height="104" Stretch="Uniform" HorizontalAlignment="Center" />
-                <Path Data="M0,24 L24,24 L34,4 L48,44 L62,14 L72,24 L124,24" Stroke="{StaticResource Cyan}" StrokeThickness="2" Width="124" Height="48" Stretch="None" Margin="0,28,0,12" />
+                <Image Source="pack://application:,,,/Assets/SknyRfWide.png" Width="320" Height="180" Stretch="Uniform" HorizontalAlignment="Center" AutomationProperties.Name="SKNY RF — SKNY Labs" />
+                <Path Data="M0,24 L24,24 L34,4 L48,44 L62,14 L72,24 L124,24" Stroke="{StaticResource Magenta}" StrokeThickness="2" Width="124" Height="48" Stretch="None" Margin="0,12,0,12" />
                 <TextBlock Text="PLUTO CONTROL" FontSize="34" FontWeight="SemiBold" HorizontalAlignment="Center" />
                 <TextBlock Text="RF Control &amp; Experimentation Console" Foreground="{StaticResource Muted}" FontSize="15" HorizontalAlignment="Center" Margin="0,8,0,0" />
                 <TextBlock Text="●  INITIALIZING LOCAL DISPLAY MODEL" Foreground="{StaticResource Green}" Style="{StaticResource Mono}" FontSize="11" HorizontalAlignment="Center" Margin="0,32,0,0" />

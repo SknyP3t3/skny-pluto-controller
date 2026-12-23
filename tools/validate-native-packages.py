@@ -128,6 +128,8 @@ try:
             break
         if "Next" in buttons:
             capture(wizard, f"native-installer-page-{page + 1}.png")
+            if page == 0:
+                capture(wizard, "native-installer-welcome.png")
             click(wizard, "Next")
             continue
         raise RuntimeError(f"Unknown installer page buttons: {buttons}")
@@ -145,6 +147,7 @@ try:
             launched.wait(timeout=15)
     check("GUI installer completed", setup_process.returncode == 0)
     check("actual self-contained executable installed", installed_exe.is_file() and (install_dir / "THIRD_PARTY_NOTICES.txt").is_file())
+    check("installed official brand notices", (install_dir / "NOTICE").is_file() and (install_dir / "BRAND_NOTICES.txt").is_file())
     check("installer excludes test exports and debug symbols", not any(path.is_file() for path in install_dir.rglob("*") if path.suffix.lower() in {".pdb", ".log"} or (path.name.startswith("SKNY-Pluto-Control-diagnostics-") and path.suffix == ".json")))
     check("install and portable versions have identical application binary", sha256(installed_exe) == sha256(source_exe))
     entries = uninstall_entries()
@@ -213,6 +216,7 @@ try:
         package.extractall(portable_dir)
         names = package.namelist()
     check("portable ZIP contains notices and executable", "SKNY.PlutoControl.exe" in names and "THIRD_PARTY_NOTICES.txt" in names)
+    check("portable ZIP contains official brand notices", "NOTICE" in names and "BRAND_NOTICES.txt" in names)
     check("portable ZIP excludes test exports and debug symbols", not any(name.lower().endswith((".pdb", ".log")) or (name.rsplit("/", 1)[-1].startswith("SKNY-Pluto-Control-diagnostics-") and name.lower().endswith(".json")) for name in names))
     portable_exe = portable_dir / "SKNY.PlutoControl.exe"
     check("portable ZIP has identical application binary", sha256(portable_exe) == sha256(source_exe))

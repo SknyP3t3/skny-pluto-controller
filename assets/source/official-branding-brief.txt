@@ -1,0 +1,109 @@
+OFFICIAL SKNY RF BRAND ASSETS
+
+Use the two supplied images as the authoritative SKNY RF branding. Do not replace them with generated or redesigned logos:
+
+- 8552.jpg — horizontal SKNY RF / SKNY Labs logo, 1280×720
+- 8551.jpg — square SKNY RF emblem, 1024×1024
+
+If these files are not available in the current workspace, ask me to provide them. Do not substitute another logo.
+
+Preserve the original files without stretching, recoloring, cropping the lettering, changing proportions, or applying effects. Create appropriately sized derivative assets for specific uses while retaining the untouched originals.
+
+REPOSITORY BRANDING STRUCTURE
+
+Add the originals and derived assets under:
+
+assets/branding/
+├── skny-rf-wide-original.jpg
+├── skny-rf-square-original.jpg
+├── skny-rf-wide.png
+├── skny-rf-square.png
+├── skny-rf-app-icon.ico
+├── skny-rf-social-preview.png
+├── icons/
+└── README.md
+
+Copy the required runtime resources into the application’s own Assets or Resources directory so builds do not depend on paths outside the repository. Use portable relative paths and ensure all resources are included in a clean clone and Release build.
+
+APPLICATION BRANDING
+
+Apply the official branding to every appropriate area:
+
+1. Main Window
+   - Place a clean, legible version of the horizontal logo in the application header.
+   - Keep it compact enough that device status, spectrum, and controls remain dominant.
+   - Preserve the existing black, violet, magenta, and silver visual identity throughout the interface.
+
+2. Application Icon
+   - Derive a multi-resolution Windows ICO from 8551.jpg.
+   - Include appropriate sizes from 16×16 through 256×256.
+   - Use it for the executable, window title bar, taskbar, Alt-Tab display, Start Menu shortcut, installer, and uninstaller.
+   - Verify that no default .NET or generic application icon remains.
+
+3. Startup and About
+   - Use the horizontal logo on the startup/splash screen where present.
+   - Show the horizontal or square logo on the About page with:
+     “SKNY Pluto Control”
+     “RF Control & Experimentation Console”
+     “Developed by SKNY Labs”
+   - Include application version, build identifier, license, repository link, and third-party notices.
+
+4. Installer and Windows Metadata
+   - Brand installer pages using the supplied artwork without distorting it.
+   - Set Windows file metadata to:
+     CompanyName: SKNY Labs
+     ProductName: SKNY Pluto Control
+     FileDescription: SKNY Labs PlutoSDR and SDRangel Control Center
+   - Set the current copyright year and actual release version.
+   - Use the official icon for installer and portable-package shortcuts.
+
+5. Runtime Resources
+   - Configure the WPF ApplicationIcon and all required project resource entries.
+   - Do not load logos from absolute local paths.
+   - Provide meaningful accessibility text such as “SKNY RF — SKNY Labs.”
+   - Confirm that branding does not obscure operational warnings, RX/TX status, or safety controls.
+
+GITHUB AND DOCUMENTATION BRANDING
+
+- Place the horizontal logo at the top of README.md using a repository-relative image path.
+- Add meaningful Markdown alt text: “SKNY RF — SKNY Labs.”
+- Use the square emblem where a compact project icon is needed.
+- Create a GitHub social-preview image from the horizontal artwork, using black padding or cropping only empty margins so the complete logo remains visible.
+- Use the official branding in the user guide, documentation header, release page, and release notes where appropriate.
+- Ensure README branding renders correctly on GitHub in both light and dark themes.
+- Do not change the GitHub account or organization avatar without separate approval.
+
+BRAND-ASSET NOTICE
+
+Add assets/branding/README.md explaining:
+
+- These are official SKNY RF brand assets supplied for SKNY Pluto Control.
+- Original branding remains attributable to SKNY Labs.
+- The software’s open-source license does not automatically grant permission to use the SKNY name or logos to imply endorsement, affiliation, or an official derivative release.
+- Do not use the registered-trademark symbol; no registration status has been established.
+- Reference this notice from NOTICE and the main README’s License section without restricting normal use of the open-source code.
+
+GIT COMMIT AND RELEASE INTEGRATION
+
+- Review all generated derivatives and remove temporary files.
+- Confirm the originals remain unchanged.
+- Stage only the intended branding assets, project-file changes, documentation, and installer configuration.
+- Inspect the complete diff before committing.
+- Create a dedicated commit:
+
+  feat(branding): add official SKNY RF application and release identity
+
+- Include this commit before creating the annotated release tag.
+- Ensure the tagged commit, GitHub Release, installer, portable build, and source archive all contain the correct branding.
+- Mention the official SKNY RF visual identity in CHANGELOG.md and the release notes.
+
+VERIFICATION
+
+Before publishing:
+
+- Build from a fresh clone and confirm no logo resources are missing.
+- Inspect the main window, About page, installer, executable properties, taskbar icon, and Start Menu shortcut.
+- Check that the square emblem remains recognizable at small icon sizes.
+- Verify all images retain their original aspect ratio.
+- Confirm README and documentation images load from the public repository.
+- Do not claim any branded surface was visually verified unless it was actually rendered and inspected.

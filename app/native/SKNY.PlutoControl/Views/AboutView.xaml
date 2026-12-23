@@ -8,17 +8,17 @@
                 <Grid>
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                     <StackPanel VerticalAlignment="Center">
-                        <Image Source="pack://application:,,,/Assets/SknyLabs.png" Width="84" Height="84" Stretch="Uniform" HorizontalAlignment="Left" AutomationProperties.Name="Official SKNY Labs artwork" />
-                        <TextBlock Text="RF ENGINEERING / SOFTWARE INSTRUMENT" Style="{StaticResource Kicker}" Margin="0,18,0,0" />
-                        <TextBlock Text="PLUTO CONTROL" FontSize="48" FontWeight="Normal" Margin="0,4,0,0" />
-                        <TextBlock Text="RF Control &amp; Experimentation Console" Foreground="{StaticResource Muted}" FontSize="15" Margin="0,10,0,0" />
-                        <TextBlock Text="RF  /  SPECTRUM  /  WAVEFORM" Foreground="{StaticResource Cyan}" FontSize="28" TextWrapping="NoWrap" />
+                        <Image Source="pack://application:,,,/Assets/SknyRfWide.png" Width="256" Height="144" Stretch="Uniform" HorizontalAlignment="Left" AutomationProperties.Name="SKNY RF — SKNY Labs" />
+                        <TextBlock Text="RF ENGINEERING / SOFTWARE INSTRUMENT" Style="{StaticResource Kicker}" Foreground="{StaticResource Magenta}" Margin="0,10,0,0" />
+                        <TextBlock Text="SKNY Pluto Control" FontSize="38" FontWeight="Normal" Margin="0,4,0,0" />
+                        <TextBlock Text="RF Control &amp; Experimentation Console" Foreground="{StaticResource Silver}" FontSize="15" Margin="0,10,0,0" />
+                        <TextBlock Text="RF  /  SPECTRUM  /  WAVEFORM" Foreground="{StaticResource Violet}" FontSize="24" TextWrapping="NoWrap" />
                     </StackPanel>
                     <StackPanel Grid.Column="1" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="30,0,0,0">
                         <TextBlock Text="APPLICATION VERSION" Style="{StaticResource Kicker}" HorizontalAlignment="Right" />
                         <TextBlock Text="0.1.0" Foreground="{StaticResource Cyan}" FontFamily="Consolas" FontSize="35" HorizontalAlignment="Right" />
                         <TextBlock Text="SKNY-WPF-20261222.1" Style="{StaticResource Mono}" Foreground="{StaticResource Muted}" FontSize="10" HorizontalAlignment="Right" />
-                        <TextBlock Text="Published by SKNY Labs" Style="{StaticResource Mono}" FontSize="11" HorizontalAlignment="Right" Margin="0,45,0,0" />
+                        <TextBlock Text="Developed by SKNY Labs" Style="{StaticResource Mono}" FontSize="11" HorizontalAlignment="Right" Margin="0,45,0,0" />
                     </StackPanel>
                 </Grid>
             </Border>
@@ -54,7 +54,7 @@
                 <Border Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource Panel}" Padding="0,0,0,15">
                     <StackPanel>
                         <Border Style="{StaticResource PanelHeader}"><TextBlock Text="RELEASE &amp; THIRD-PARTY NOTICES" Style="{StaticResource SectionTitle}" /></Border>
-                        <TextBlock Margin="15" Foreground="{StaticResource Muted}" Text="The native shell uses Microsoft .NET 8 and Windows Presentation Foundation under the MIT License. Inno Setup is used only to create the installer. The supplied square SKNY Labs artwork is used without substitution or regeneration. Segoe UI and Consolas are Windows system fonts and are not redistributed." />
+                        <TextBlock Margin="15" Foreground="{StaticResource Muted}" Text="The native shell uses Microsoft .NET 8 and Windows Presentation Foundation under the MIT License. Inno Setup is used only to create the installer. The official horizontal SKNY RF / SKNY Labs logo and square emblem are used without substitution or regeneration. Original branding remains attributable to SKNY Labs; see the included NOTICE and BRAND_NOTICES.txt. Segoe UI and Consolas are Windows system fonts and are not redistributed." />
                         <WrapPanel Margin="15,0"><TextBlock Text=".NET Runtime / WPF" Foreground="{StaticResource Muted}" Margin="0,0,25,8" /><TextBlock Text="MIT" Style="{StaticResource Mono}" Margin="0,0,25,8" /><TextBlock Text="Repository: not published; local source repository only" Foreground="{StaticResource Muted}" Margin="0,0,25,8" /><TextBlock Text="Application license: not yet established" Foreground="{StaticResource Muted}" Margin="0,0,25,8" /></WrapPanel>
                         <Button Content="Read full notices  ↗" Style="{StaticResource SecondaryButton}" Command="{Binding OpenNoticesCommand}" HorizontalAlignment="Left" Margin="15,8,15,0" AutomationProperties.Name="Read third-party notices" />
                     </StackPanel>
