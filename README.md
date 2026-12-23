@@ -10,6 +10,7 @@ SKNY RF is a unified, user-friendly interface that streamlines setup and common 
 
 ## Status
 
+- Repository: [SknyP3t3/skny-pluto-controller](https://github.com/SknyP3t3/skny-pluto-controller)
 - Version: 0.1.0 (`0.1.0.0`)
 - Build: `SKNY-WPF-20261222.1`
 - Native source: `app/native/SKNY.PlutoControl/`
@@ -45,7 +46,9 @@ The two authoritative SKNY RF originals and all derived assets are under `assets
 
 ## License and brand notice
 
-No public repository URL or application open-source license has been established. No public-release rights are implied by this source snapshot.
+Public repository: [SknyP3t3/skny-pluto-controller](https://github.com/SknyP3t3/skny-pluto-controller).
+
+The application open-source license has not been established. Public repository visibility does not grant application open-source rights.
 
 Original branding remains attributable to SKNY Labs. A software open-source license does not automatically grant permission to use the SKNY name or logos to imply endorsement, affiliation, or an official derivative release. See `NOTICE` and `assets/branding/README.md`; this brand notice does not restrict normal use of the open-source code.
 

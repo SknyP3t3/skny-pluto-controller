@@ -103,7 +103,9 @@ Native diagnostic exports contain application/build details, runtime and display
 
 ## License and brand notice
 
-No public repository URL or application open-source license has been established. No public-release rights are implied.
+Public repository: https://github.com/SknyP3t3/skny-pluto-controller
+
+The application open-source license has not been established. Public repository visibility does not grant application open-source rights.
 
 Original SKNY RF branding remains attributable to SKNY Labs. A software open-source license does not automatically grant permission to use the SKNY name or logos to imply endorsement, affiliation, or an official derivative release. See `../NOTICE` and `../assets/branding/README.md`; this notice does not restrict normal use of the open-source code.
 

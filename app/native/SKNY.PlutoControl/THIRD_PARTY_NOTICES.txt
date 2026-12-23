@@ -5,8 +5,8 @@ Copyright © 2026 SKNY Labs
 BRANDING
 The official horizontal SKNY RF / SKNY Labs logo and square SKNY RF emblem were supplied by the application owner and are used without substitution, recoloring, stretching, effects, or lettering crops. Multi-resolution icons and installer canvases are uniformly derived from those originals. Original branding remains attributable to SKNY Labs. See NOTICE and BRAND_NOTICES.txt included with this application.
 APPLICATION SOURCE AND LICENSE
-Repository: local source repository only; no public repository URL has been established.
-Application open-source license: not yet established. No public-release rights are implied by this notice file.
+Repository: https://github.com/SknyP3t3/skny-pluto-controller (public).
+Application open-source license: not yet established. Public repository visibility does not grant application open-source rights.
 
 PLUTOSDR, LIBIIO, AND SDRANGEL ECOSYSTEM ACKNOWLEDGEMENTS
 Analog Devices ADALM-PLUTO / PlutoSDR is an active-learning hardware platform by Analog Devices and its contributors. The analogdevicesinc/plutosdr-fw firmware combines components under multiple open-source licenses; those components retain their respective copyright and license notices. See https://github.com/analogdevicesinc/plutosdr-fw.

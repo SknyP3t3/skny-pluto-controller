@@ -20,6 +20,8 @@ Validation workspace:
 
 `C:\Users\Skinn\kimi\tasks\2026-12-22\16-16-16-d2065073`
 
+Public repository: `https://github.com/SknyP3t3/skny-pluto-controller`
+
 Source:
 
 - Native solution: `app/native/SKNY.PlutoControl.sln`
@@ -132,8 +134,8 @@ No `libiio.dll` change, firmware update, hardware TX enablement, public GitHub r
 ## Remaining limitations
 
 - Both distributed executables are unsigned.
-- The application open-source license and public repository URL are not established.
-- Public GitHub rendering of the README and documentation images was not verified because no public repository exists; repository-relative paths and local source availability were checked instead.
+- The application open-source license is not established; public repository visibility does not grant application open-source rights.
+- Public rendering of the root README branding was verified on GitHub: the repository-relative wide PNG loaded successfully at its natural 1280×720 resolution. Other documentation pages and light/dark-theme pixel-level rendering were not separately reviewed.
 - Native hardware I/O and the integrations listed above require a subsequent implementation and separate physical validation.
 - 125%/150% DPI and cross-monitor placement still require manual or automated coverage.
 - The default recording directory is reserved configuration; IQ recording itself is not implemented.
