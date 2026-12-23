@@ -1,0 +1,34 @@
+<UserControl x:Class="SKNY.PlutoControl.Views.DiagnosticsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             AutomationProperties.Name="Diagnostics and privacy">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="28,26,28,36" MaxWidth="1720">
+            <DockPanel Margin="0,0,0,22">
+                <Button DockPanel.Dock="Right" Content="  Export SKNY diagnostics" Style="{StaticResource PrimaryButton}" Command="{Binding ExportDiagnosticsCommand}" VerticalAlignment="Bottom" AutomationProperties.Name="Export SKNY diagnostics" />
+                <StackPanel><TextBlock Text="REPRODUCIBILITY / PRIVACY" Style="{StaticResource Kicker}" /><TextBlock Text="Diagnostics" Style="{StaticResource ViewTitle}" /><TextBlock Text="Export configuration and UI events needed to reproduce a problem." Foreground="{StaticResource Muted}" FontSize="14" Margin="0,7,0,0" /></StackPanel>
+            </DockPanel>
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Panel}" Margin="0,0,16,0">
+                    <StackPanel>
+                        <Border Style="{StaticResource PanelHeader}"><DockPanel><TextBlock Text="JSON" DockPanel.Dock="Right" Style="{StaticResource SubtleLabel}" /><TextBlock Text="EXPORT CONTENTS" Style="{StaticResource SectionTitle}" /></DockPanel></Border>
+                        <Border Margin="15" Padding="12" Background="{StaticResource Graphite}" BorderBrush="{StaticResource Border}" BorderThickness="1"><TextBlock Text="*  Exports contain application state, display scale, OS/runtime details, and recent UI actions. They do not contain your name, file paths, board serial number, network credentials, or location." Foreground="{StaticResource Muted}" /></Border>
+                        <DockPanel Margin="18,3,15,7"><TextBlock Text="OPTIONAL / INCLUDED VERBATIM" DockPanel.Dock="Right" Style="{StaticResource Kicker}" FontSize="8" /><TextBlock Text="Reproduction notes" FontSize="13" /></DockPanel>
+                        <TextBox Text="{Binding DiagnosticsNotes, UpdateSourceTrigger=PropertyChanged}" MinHeight="150" MaxLength="2000" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" Margin="15,0" AutomationProperties.Name="Optional reproduction notes" />
+                        <Border Margin="15" Padding="12" Background="{StaticResource Raised}" BorderBrush="{StaticResource Border}" BorderThickness="1"><CheckBox IsChecked="{Binding IncludeProfile}" AutomationProperties.Name="Include last validated hardware profile"><StackPanel Margin="7,0,0,0"><TextBlock Text="Include last validated hardware profile" FontWeight="SemiBold" /><TextBlock Text="Adds model, firmware, and library versions—not the hardware serial number." Foreground="{StaticResource Muted}" FontSize="11" Margin="0,3,0,0" /></StackPanel></CheckBox></Border>
+                        <StackPanel Orientation="Horizontal" Margin="15"><Button Content="Copy JSON" Style="{StaticResource SecondaryButton}" Command="{Binding CopyDiagnosticsCommand}" AutomationProperties.Name="Copy diagnostics JSON" /><TextBlock Text="Filename: SKNY-Pluto-Control-diagnostics-....json" Style="{StaticResource Kicker}" FontSize="9" VerticalAlignment="Center" Margin="12,0,0,0" /></StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Panel}">
+                    <StackPanel>
+                        <Border Style="{StaticResource PanelHeader}"><DockPanel><TextBlock Text="{Binding Events.Count, StringFormat={}{0} EVENTS}" DockPanel.Dock="Right" Style="{StaticResource SubtleLabel}" /><TextBlock Text="SESSION EVENT LOG" Style="{StaticResource SectionTitle}" /></DockPanel></Border>
+                        <ItemsControl ItemsSource="{Binding Events}" MaxHeight="500" ScrollViewer.VerticalScrollBarVisibility="Auto" Margin="15,5">
+                            <ItemsControl.ItemTemplate><DataTemplate><Border BorderBrush="{StaticResource Border}" BorderThickness="0,0,0,1" Padding="0,10"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="82" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions><TextBlock Text="{Binding Timestamp, StringFormat={}{0:HH:mm:ss}}" Foreground="{StaticResource Cyan}" Style="{StaticResource Mono}" FontSize="9" /><TextBlock Grid.Column="1" Text="{Binding Message}" Foreground="{StaticResource Muted}" FontSize="11" /></Grid></Border></DataTemplate></ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

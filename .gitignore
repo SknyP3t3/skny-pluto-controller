@@ -1,0 +1,34 @@
+# Generated build and validation output
+artifacts/
+validation/
+**/bin/
+**/obj/
+dist/
+dist-ssr/
+node_modules/
+
+# Downloaded local toolchain and test dependencies
+tools/dotnet/
+tools/inno/
+tools/nuget/
+tools/home/
+tools/downloads/
+tools/python-packages/
+
+# Local application data and logs
+logs/
+*.log
+*.local
+*.user
+*.suo
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.sw?
+
+# Local environment files
+.env
+.env.*
+!.env.example

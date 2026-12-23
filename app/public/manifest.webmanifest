@@ -1,0 +1,10 @@
+{
+  "name": "SKNY Pluto Control",
+  "short_name": "SKNY Pluto",
+  "description": "SKNY Labs RF Control & Experimentation Console — simulated browser workspace",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1419",
+  "theme_color": "#11191f",
+  "icons": [{ "src": "./skny-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

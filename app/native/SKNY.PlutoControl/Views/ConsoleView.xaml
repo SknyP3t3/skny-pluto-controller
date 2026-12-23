@@ -1,0 +1,111 @@
+<UserControl x:Class="SKNY.PlutoControl.Views.ConsoleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:SKNY.PlutoControl.Controls"
+             AutomationProperties.Name="Receiver console">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="28,26,28,36" MaxWidth="1720">
+            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+            <DockPanel Margin="0,0,0,22">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+                    <Button Content="↻  Reset" Style="{StaticResource QuietButton}" Command="{Binding ResetCommand}" AutomationProperties.Name="Reset receiver configuration" />
+                    <Button Content="{Binding RunButtonText}" Style="{StaticResource PrimaryButton}" Command="{Binding ToggleRunningCommand}" Margin="8,0,0,0" AutomationProperties.Name="Pause or start simulated receiver" />
+                </StackPanel>
+                <StackPanel><TextBlock Text="RF WORKSPACE / CHANNEL 01" Style="{StaticResource Kicker}" /><TextBlock Text="Receiver console" Style="{StaticResource ViewTitle}" /></StackPanel>
+            </DockPanel>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="318" /></Grid.ColumnDefinitions>
+                <StackPanel>
+                    <Border Style="{StaticResource Panel}" Padding="18,14,18,12" Margin="0,0,18,16">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="RF" Foreground="{StaticResource Cyan}" FontSize="17" Margin="0,0,8,0" /><TextBlock Text="CENTER FREQUENCY" Style="{StaticResource Kicker}" VerticalAlignment="Center" /></StackPanel>
+                            <Grid Margin="0,3,0,2">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBox Text="{Binding FrequencyDraft, UpdateSourceTrigger=PropertyChanged}" FontFamily="Consolas" FontSize="40" MinWidth="250" MaxWidth="410" HorizontalContentAlignment="Left" Background="Transparent" BorderThickness="0" Padding="0" AutomationProperties.Name="Center frequency in megahertz">
+                                        <TextBox.InputBindings><KeyBinding Key="Enter" Command="{Binding ApplyFrequencyCommand}" /></TextBox.InputBindings>
+                                    </TextBox>
+                                    <TextBlock Text="MHz" Foreground="{StaticResource Cyan}" FontFamily="Consolas" FontSize="17" VerticalAlignment="Center" Margin="12,0,0,0" />
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="Apply  →" Style="{StaticResource PrimaryButton}" Command="{Binding ApplyFrequencyCommand}" VerticalAlignment="Center" AutomationProperties.Name="Apply center frequency" />
+                            </Grid>
+                            <DockPanel>
+                                <TextBlock Text="{Binding SampleRate, StringFormat={}{0:F2} MS/s}" DockPanel.Dock="Right" Foreground="{StaticResource Cyan}" Style="{StaticResource Mono}" FontSize="10" />
+                                <TextBlock Text="RX LO • 70–6000 MHz PROFILE RANGE" Style="{StaticResource Kicker}" Foreground="{StaticResource Muted}" FontSize="9" AutomationProperties.Name="Frequency profile range" />
+                                <TextBlock Text="{Binding FrequencyError}" Foreground="{StaticResource Red}" Style="{StaticResource Kicker}" Visibility="{Binding FrequencyError, Converter={StaticResource StringVisibility}}" />
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Panel}" Margin="0,0,18,12">
+                        <StackPanel>
+                            <Border Style="{StaticResource PanelHeader}"><DockPanel><StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><TextBlock Text="dBm   FFT 384   " Style="{StaticResource SubtleLabel}" /><TextBlock Text="SIMULATED DATA" Foreground="{StaticResource Amber}" Style="{StaticResource SubtleLabel}" /></StackPanel><StackPanel Orientation="Horizontal"><TextBlock Text="01" Foreground="{StaticResource Cyan}" Style="{StaticResource Kicker}" Margin="0,0,8,0" /><TextBlock Text="SPECTRUM" Style="{StaticResource SectionTitle}" /><TextBlock Text="   POWER / FREQUENCY" Style="{StaticResource SubtleLabel}" /></StackPanel></DockPanel></Border>
+                            <controls:SpectrumControl x:Name="Spectrum" Height="270" Frequency="{Binding Frequency}" SampleRate="{Binding SampleRate}" AutomationProperties.Name="Simulated spectrum analyzer" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Panel}" Margin="0,0,18,16">
+                        <StackPanel>
+                            <Border Style="{StaticResource PanelHeader}"><DockPanel><TextBlock DockPanel.Dock="Right" Text="NEWEST ^" Style="{StaticResource SubtleLabel}" /><StackPanel Orientation="Horizontal"><TextBlock Text="02" Foreground="{StaticResource Cyan}" Style="{StaticResource Kicker}" Margin="0,0,8,0" /><TextBlock Text="WATERFALL" Style="{StaticResource SectionTitle}" /><TextBlock Text="   TIME / OCCUPANCY" Style="{StaticResource SubtleLabel}" /></StackPanel></DockPanel></Border>
+                            <controls:WaterfallControl x:Name="Waterfall" Height="136" Running="{Binding Running}" AutomationProperties.Name="Simulated scrolling spectrum history" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Panel}" Margin="0,0,18,0">
+                        <StackPanel>
+                            <Border Style="{StaticResource PanelHeader}" BorderThickness="0"><DockPanel><Button DockPanel.Dock="Right" Style="{StaticResource QuietButton}" Content="All missions  →" Command="{Binding NavigateCommand}" CommandParameter="Missions" MinHeight="24" Padding="4" /><StackPanel Orientation="Horizontal"><TextBlock Text="03" Foreground="{StaticResource Cyan}" Style="{StaticResource Kicker}" Margin="0,0,8,0" /><TextBlock Text="MISSION COMMANDS" Style="{StaticResource SectionTitle}" /></StackPanel></DockPanel></Border>
+                            <ItemsControl ItemsSource="{Binding QuickPresets}" Margin="12,0,12,12">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="4" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate><DataTemplate><Button Style="{StaticResource SecondaryButton}" Command="{Binding DataContext.ApplyPresetCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" Margin="2" Padding="10" HorizontalContentAlignment="Left" AutomationProperties.Name="{Binding Name}">
+                                    <StackPanel><DockPanel><TextBlock Text="{Binding Direction}" DockPanel.Dock="Right" Foreground="{StaticResource Green}" Style="{StaticResource Kicker}" FontSize="8" /><TextBlock Text="{Binding Code}" Style="{StaticResource Kicker}" FontSize="8" /></DockPanel><TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Margin="0,7,0,4" /><TextBlock Foreground="{StaticResource Cyan}" FontFamily="Consolas" FontSize="15"><Run Text="{Binding Frequency, StringFormat={}{0:0.######}}" /><Run Text=" MHz" Foreground="{StaticResource Muted}" FontSize="9" /></TextBlock></StackPanel>
+                                </Button></DataTemplate></ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                    <Border Style="{StaticResource Panel}" Padding="0,0,0,12" Margin="0,0,0,16">
+                        <StackPanel>
+                            <Border Style="{StaticResource PanelHeader}"><DockPanel><TextBlock DockPanel.Dock="Right" Text="SRC-00" Style="{StaticResource SubtleLabel}" /><TextBlock Text="DEVICE STATE" Style="{StaticResource SectionTitle}" /></DockPanel></Border>
+                            <Border Margin="12,12,12,0" Padding="10" Background="{StaticResource Graphite}" BorderBrush="{StaticResource Border}" BorderThickness="1" CornerRadius="3"><StackPanel Orientation="Horizontal"><TextBlock Text="OFF" FontSize="18" Foreground="{StaticResource Muted}" Margin="0,0,10,0" /><StackPanel><TextBlock Text="HARDWARE I/O" Style="{StaticResource Mono}" FontSize="10" /><TextBlock Text="NOT CONNECTED" Foreground="{StaticResource Muted}" Style="{StaticResource Mono}" FontSize="9" /></StackPanel></StackPanel></Border>
+                            <Border Margin="12,8,12,0" Padding="10" Background="{StaticResource Raised}" BorderBrush="{StaticResource Green}" BorderThickness="1" CornerRadius="3"><StackPanel Orientation="Horizontal"><TextBlock Text="*" FontSize="15" Foreground="{StaticResource Green}" Margin="0,0,10,0" /><StackPanel><TextBlock Text="SIMULATED RX" Foreground="{StaticResource Green}" Style="{StaticResource Mono}" FontSize="10" /><TextBlock Text="{Binding RxActivity}" Foreground="{StaticResource Green}" Style="{StaticResource Mono}" FontSize="9" /></StackPanel></StackPanel></Border>
+                            <Border Margin="12,8,12,0" Padding="10" Background="{StaticResource Raised}" BorderBrush="{StaticResource Amber}" BorderThickness="1" CornerRadius="3" Visibility="{Binding TxArmed, Converter={StaticResource BooleanVisibility}}"><StackPanel Orientation="Horizontal"><TextBlock Text="!" FontSize="16" Foreground="{StaticResource Amber}" Margin="0,0,10,0" /><StackPanel><TextBlock Text="SIMULATED TX" Foreground="{StaticResource Amber}" Style="{StaticResource Mono}" FontSize="10" /><TextBlock Text="{Binding HeaderState}" Foreground="{StaticResource Amber}" Style="{StaticResource Mono}" FontSize="9" /></StackPanel></StackPanel></Border>
+                            <StackPanel Margin="12,10,12,0">
+                                <DockPanel Margin="0,5"><TextBlock Text="Reference profile" Foreground="{StaticResource Muted}" /><TextBlock Text="HamGeek / AD9361" DockPanel.Dock="Right" Style="{StaticResource Mono}" FontSize="10" Margin="12,0,0,0" TextAlignment="Right" /></DockPanel>
+                                <DockPanel Margin="0,5"><TextBlock Text="Network URI" Foreground="{StaticResource Muted}" /><TextBlock Text="ip:192.168.2.1" DockPanel.Dock="Right" Style="{StaticResource Mono}" FontSize="10" Margin="12,0,0,0" TextAlignment="Right" /></DockPanel>
+                                <DockPanel Margin="0,5"><TextBlock Text="Channel mode" Foreground="{StaticResource Muted}" /><TextBlock Text="1R1T / FDD" DockPanel.Dock="Right" Style="{StaticResource Mono}" FontSize="10" Margin="12,0,0,0" TextAlignment="Right" /></DockPanel>
+                                <DockPanel Margin="0,5"><TextBlock Text="Hardware record" Foreground="{StaticResource Muted}" /><TextBlock Text="Externally validated" DockPanel.Dock="Right" Style="{StaticResource Mono}" FontSize="10" Margin="12,0,0,0" TextAlignment="Right" /></DockPanel>
+                            </StackPanel>
+                            <TextBlock Text="Profile values come from a prior external test, not live native detection." Foreground="{StaticResource Muted}" FontSize="11" Margin="12,9,12,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Panel}" Padding="0,0,0,12" Margin="0,0,0,16">
+                        <StackPanel>
+                            <Border Style="{StaticResource PanelHeader}"><DockPanel><TextBlock DockPanel.Dock="Right" Text="MANUAL" Style="{StaticResource SubtleLabel}" /><TextBlock Text="RX TUNING" Style="{StaticResource SectionTitle}" /></DockPanel></Border>
+                            <TextBlock Text="Sample rate" Foreground="{StaticResource Muted}" FontSize="11" Margin="12,12,12,6" />
+                            <ComboBox ItemsSource="{Binding SampleRates}" SelectedItem="{Binding SampleRate}" Margin="12,0" AutomationProperties.Name="Sample rate in megasamples per second" />
+                            <TextBlock Text="RF bandwidth" Foreground="{StaticResource Muted}" FontSize="11" Margin="12,12,12,6" />
+                            <ComboBox ItemsSource="{Binding AvailableBandwidths}" SelectedItem="{Binding Bandwidth}" Margin="12,0" AutomationProperties.Name="RF bandwidth in megahertz" />
+                            <DockPanel Margin="12,16,12,0"><TextBlock Text="{Binding Gain, StringFormat={}{0:0} dB}" DockPanel.Dock="Right" Foreground="{StaticResource Cyan}" FontFamily="Consolas" FontSize="22" /><TextBlock Text="Manual gain" Foreground="{StaticResource Muted}" FontSize="11" VerticalAlignment="Center" /></DockPanel>
+                            <Slider Minimum="-3" Maximum="71" Value="{Binding Gain, UpdateSourceTrigger=PropertyChanged}" Margin="12,8,12,0" AutomationProperties.Name="Manual gain in decibels" />
+                            <DockPanel Margin="12,0"><TextBlock Text="71 dB" DockPanel.Dock="Right" Style="{StaticResource Kicker}" FontSize="9" /><TextBlock Text="-3 dB" Style="{StaticResource Kicker}" FontSize="9" /></DockPanel>
+                            <Border BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0" Margin="12,14,12,0" Padding="0,12,0,0"><TextBlock Text="RF  Display refresh capped at 24 Hz to protect UI responsiveness." Foreground="{StaticResource Muted}" FontSize="10" /></Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Panel}" Padding="0,0,0,13">
+                        <StackPanel>
+                            <Border Style="{StaticResource PanelHeader}"><DockPanel><Border DockPanel.Dock="Right" Style="{StaticResource DirectionBadge}"><TextBlock Text="{Binding SelectedPreset.Direction}" Foreground="{StaticResource Green}" Style="{StaticResource Mono}" FontSize="9" /></Border><TextBlock Text="LOADED PRESET" Style="{StaticResource SectionTitle}" /></DockPanel></Border>
+                            <TextBlock Text="{Binding SelectedPreset.Code}" Style="{StaticResource PresetCode}" Margin="13,12,13,0" />
+                            <TextBlock Text="{Binding SelectedPreset.Name}" FontSize="16" FontWeight="SemiBold" Margin="13,4,13,4" />
+                            <TextBlock Text="{Binding SelectedPreset.Purpose}" Foreground="{StaticResource Muted}" FontSize="11" Margin="13,0" />
+                            <Border Background="{StaticResource Graphite}" BorderBrush="{StaticResource Border}" BorderThickness="1" CornerRadius="3" Padding="9" Margin="13,12,13,0"><StackPanel><TextBlock Text="REQUIRED TOOL" Foreground="{StaticResource Amber}" Style="{StaticResource Kicker}" FontSize="8" /><TextBlock Text="{Binding SelectedPreset.Decoder}" Foreground="{StaticResource Muted}" FontSize="10" Margin="0,4,0,0" /></StackPanel></Border>
+                            <Button Content="{Binding TxButtonText}" Style="{StaticResource WarningButton}" Command="{Binding ToggleTxActiveCommand}" Margin="13,12,13,0" Visibility="{Binding ShowTxActivate, Converter={StaticResource BooleanVisibility}}" AutomationProperties.Name="Activate or stop simulated TX" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

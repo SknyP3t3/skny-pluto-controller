@@ -1,0 +1,66 @@
+<UserControl x:Class="SKNY.PlutoControl.Views.AboutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             AutomationProperties.Name="About SKNY Pluto Control">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="28,26,28,36" MaxWidth="1720">
+            <Border Style="{StaticResource Panel}" MinHeight="220" Padding="27">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <Image Source="pack://application:,,,/Assets/SknyLabs.png" Width="84" Height="84" Stretch="Uniform" HorizontalAlignment="Left" AutomationProperties.Name="Official SKNY Labs artwork" />
+                        <TextBlock Text="RF ENGINEERING / SOFTWARE INSTRUMENT" Style="{StaticResource Kicker}" Margin="0,18,0,0" />
+                        <TextBlock Text="PLUTO CONTROL" FontSize="48" FontWeight="Normal" Margin="0,4,0,0" />
+                        <TextBlock Text="RF Control &amp; Experimentation Console" Foreground="{StaticResource Muted}" FontSize="15" Margin="0,10,0,0" />
+                        <TextBlock Text="RF  /  SPECTRUM  /  WAVEFORM" Foreground="{StaticResource Cyan}" FontSize="28" TextWrapping="NoWrap" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="30,0,0,0">
+                        <TextBlock Text="APPLICATION VERSION" Style="{StaticResource Kicker}" HorizontalAlignment="Right" />
+                        <TextBlock Text="0.1.0" Foreground="{StaticResource Cyan}" FontFamily="Consolas" FontSize="35" HorizontalAlignment="Right" />
+                        <TextBlock Text="SKNY-WPF-20261222.1" Style="{StaticResource Mono}" Foreground="{StaticResource Muted}" FontSize="10" HorizontalAlignment="Right" />
+                        <TextBlock Text="Published by SKNY Labs" Style="{StaticResource Mono}" FontSize="11" HorizontalAlignment="Right" Margin="0,45,0,0" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Grid Margin="0,16,0,0">
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*" /><ColumnDefinition Width="0.8*" /></Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Panel}" Margin="0,0,16,16">
+                    <StackPanel>
+                        <Border Style="{StaticResource PanelHeader}"><TextBlock Text="CAPABILITY REGISTER" Style="{StaticResource SectionTitle}" /></Border>
+                        <Border Margin="16" BorderBrush="{StaticResource Border}" BorderThickness="0,0,0,1" Padding="0,0,0,16"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="24" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><TextBlock Text="✓" Foreground="{StaticResource Cyan}" FontSize="18" /><StackPanel Grid.Column="1" Margin="8,0"><TextBlock Text="Implemented in this application" FontSize="14" FontWeight="SemiBold" /><TextBlock Text="Native .NET 8 WPF interface, DrawingContext spectrum and WriteableBitmap waterfall, persistent receiver configuration, built-in and local custom presets, optional simulated TX safeguards, and privacy-conscious JSON diagnostics." Foreground="{StaticResource Muted}" Margin="0,5,0,0" /></StackPanel><TextBlock Grid.Column="2" Text="LOCAL" Foreground="{StaticResource Green}" Style="{StaticResource Kicker}" /></Grid></Border>
+                        <Border Margin="16" BorderBrush="{StaticResource Border}" BorderThickness="0,0,0,1" Padding="0,0,0,16"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="24" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><TextBlock Text="S" Foreground="{StaticResource Amber}" FontSize="18" /><StackPanel Grid.Column="1" Margin="8,0"><TextBlock Text="Simulated, not hardware I/O" FontSize="14" FontWeight="SemiBold" /><TextBlock Text="Spectrum traces, waterfall history, RX activity, TX activity, signal amplitudes, and all radio-state changes. No IQ samples are acquired and no RF is transmitted by this native build." Foreground="{StaticResource Muted}" Margin="0,5,0,0" /></StackPanel><TextBlock Grid.Column="2" Text="DEMO" Foreground="{StaticResource Amber}" Style="{StaticResource Kicker}" /></Grid></Border>
+                        <Border Margin="16" BorderBrush="{StaticResource Border}" BorderThickness="0,0,0,1" Padding="0,0,0,16"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="24" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><TextBlock Text="↔" Foreground="{StaticResource Cyan}" FontSize="18" /><StackPanel Grid.Column="1" Margin="8,0"><TextBlock Text="Previously hardware-validated externally" FontSize="14" FontWeight="SemiBold" /><TextBlock Text="On 22 December 2026, external libiio and SDRangel tests validated network RX/TX at multiple frequencies, finite transfers up to 61.44 MS/s, sustained RX at 4.5 MS/s, sustained TX at 3.75 MS/s into a 50 ohm load, and full duplex at 2.1 MS/s per direction. These results do not establish live connectivity from this application." Foreground="{StaticResource Muted}" Margin="0,5,0,0" /></StackPanel><TextBlock Grid.Column="2" Text="EXTERNAL" Foreground="{StaticResource Cyan}" Style="{StaticResource Kicker}" /></Grid></Border>
+                        <Grid Margin="16"><Grid.ColumnDefinitions><ColumnDefinition Width="24" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><TextBlock Text="!" Foreground="{StaticResource Muted}" FontSize="18" /><StackPanel Grid.Column="1" Margin="8,0"><TextBlock Text="Not established" FontSize="14" FontWeight="SemiBold" /><TextBlock Text="Calibrated RF output power, spectral purity, TX/RX isolation, antenna sensitivity, analog performance beyond the physical AD9363’s specified range, live device discovery, native libiio control, IQ recording, and integrated decoder launching remain unverified or unimplemented." Foreground="{StaticResource Muted}" Margin="0,5,0,0" /></StackPanel><TextBlock Grid.Column="2" Text="LIMIT" Foreground="{StaticResource Muted}" Style="{StaticResource Kicker}" /></Grid>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Panel}" Margin="0,0,0,16">
+                    <StackPanel>
+                        <Border Style="{StaticResource PanelHeader}"><TextBlock Text="DEVICE &amp; LIBRARIES" Style="{StaticResource SectionTitle}" /></Border>
+                        <Border Margin="15" Padding="12" Background="{StaticResource Graphite}" BorderBrush="{StaticResource Border}" BorderThickness="1"><StackPanel Orientation="Horizontal"><TextBlock Text="*" Foreground="{StaticResource Muted}" Margin="0,0,10,0" /><StackPanel><TextBlock Text="Live native device detection unavailable" FontWeight="SemiBold" /><TextBlock Text="No native libiio adapter is installed in this build." Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,0" /></StackPanel></StackPanel></Border>
+                        <TextBlock Text="LAST VALIDATED EXTERNAL PROFILE" Style="{StaticResource Kicker}" Margin="15,3,15,8" />
+                        <StackPanel Margin="15,0,15,15">
+                            <DockPanel Margin="0,6"><TextBlock Text="Hardware model" Foreground="{StaticResource Muted}" /><TextBlock Text="PlutoSDR Rev.B / AD9361" DockPanel.Dock="Right" Style="{StaticResource Mono}" FontSize="10" Margin="12,0,0,0" TextAlignment="Right" /></DockPanel>
+                            <DockPanel Margin="0,6"><TextBlock Text="Physical device" Foreground="{StaticResource Muted}" /><TextBlock Text="HamGeek XC7Z010 + AD9363" DockPanel.Dock="Right" Style="{StaticResource Mono}" FontSize="10" Margin="12,0,0,0" TextAlignment="Right" /></DockPanel>
+                            <DockPanel Margin="0,6"><TextBlock Text="Firmware" Foreground="{StaticResource Muted}" /><TextBlock Text="v0.39-dirty" DockPanel.Dock="Right" Style="{StaticResource Mono}" FontSize="10" Margin="12,0,0,0" TextAlignment="Right" /></DockPanel>
+                            <DockPanel Margin="0,6"><TextBlock Text="libiio" Foreground="{StaticResource Muted}" /><TextBlock Text="1.0.0 / 9a92966" DockPanel.Dock="Right" Style="{StaticResource Mono}" FontSize="10" Margin="12,0,0,0" TextAlignment="Right" /></DockPanel>
+                            <DockPanel Margin="0,6"><TextBlock Text="IP backend" Foreground="{StaticResource Muted}" /><TextBlock Text="0.26.0 / v0.26" DockPanel.Dock="Right" Style="{StaticResource Mono}" FontSize="10" Margin="12,0,0,0" TextAlignment="Right" /></DockPanel>
+                            <DockPanel Margin="0,6"><TextBlock Text="SDRangel" Foreground="{StaticResource Muted}" /><TextBlock Text="8.3.0" DockPanel.Dock="Right" Style="{StaticResource Mono}" FontSize="10" Margin="12,0,0,0" TextAlignment="Right" /></DockPanel>
+                            <DockPanel Margin="0,6"><TextBlock Text="Network URI" Foreground="{StaticResource Muted}" /><TextBlock Text="ip:192.168.2.1" DockPanel.Dock="Right" Style="{StaticResource Mono}" FontSize="10" Margin="12,0,0,0" TextAlignment="Right" /></DockPanel>
+                            <DockPanel Margin="0,6"><TextBlock Text="Mode" Foreground="{StaticResource Muted}" /><TextBlock Text="1R1T / FDD" DockPanel.Dock="Right" Style="{StaticResource Mono}" FontSize="10" Margin="12,0,0,0" TextAlignment="Right" /></DockPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource Panel}" Padding="0,0,0,15">
+                    <StackPanel>
+                        <Border Style="{StaticResource PanelHeader}"><TextBlock Text="RELEASE &amp; THIRD-PARTY NOTICES" Style="{StaticResource SectionTitle}" /></Border>
+                        <TextBlock Margin="15" Foreground="{StaticResource Muted}" Text="The native shell uses Microsoft .NET 8 and Windows Presentation Foundation under the MIT License. Inno Setup is used only to create the installer. The supplied square SKNY Labs artwork is used without substitution or regeneration. Segoe UI and Consolas are Windows system fonts and are not redistributed." />
+                        <WrapPanel Margin="15,0"><TextBlock Text=".NET Runtime / WPF" Foreground="{StaticResource Muted}" Margin="0,0,25,8" /><TextBlock Text="MIT" Style="{StaticResource Mono}" Margin="0,0,25,8" /><TextBlock Text="Repository: not published; local source repository only" Foreground="{StaticResource Muted}" Margin="0,0,25,8" /><TextBlock Text="Application license: not yet established" Foreground="{StaticResource Muted}" Margin="0,0,25,8" /></WrapPanel>
+                        <Button Content="Read full notices  ↗" Style="{StaticResource SecondaryButton}" Command="{Binding OpenNoticesCommand}" HorizontalAlignment="Left" Margin="15,8,15,0" AutomationProperties.Name="Read third-party notices" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+            <TextBlock Text="SKNY LABS — PLUTO CONTROL   /   Measure everything. Filter before gain.   /   SKNY-WPF-20261222.1" Style="{StaticResource Kicker}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

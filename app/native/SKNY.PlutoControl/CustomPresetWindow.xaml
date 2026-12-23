@@ -1,0 +1,24 @@
+<Window x:Class="SKNY.PlutoControl.CustomPresetWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SKNY Pluto Control - New experimental preset" Width="640" SizeToContent="Height" MaxHeight="760"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" Background="{StaticResource Surface}"
+        Icon="pack://application:,,,/Assets/SknyLabs.ico" AutomationProperties.Name="New experimental preset">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="22">
+            <DockPanel><Button DockPanel.Dock="Right" Content="X" Style="{StaticResource IconButton}" Command="{Binding CancelCommand}" AutomationProperties.Name="Close custom preset dialog" /><StackPanel><TextBlock Text="New experimental preset" FontSize="20" FontWeight="SemiBold" /><TextBlock Text="Saved in your local profile. Applies to the simulated console." Foreground="{StaticResource Muted}" Margin="0,4,0,0" /></StackPanel></DockPanel>
+            <TextBlock Text="Preset name" Foreground="{StaticResource Muted}" Margin="0,18,0,6" />
+            <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" MaxLength="48" AutomationProperties.Name="Preset name" />
+            <TextBlock Text="Purpose" Foreground="{StaticResource Muted}" Margin="0,12,0,6" />
+            <TextBox Text="{Binding Purpose, UpdateSourceTrigger=PropertyChanged}" MaxLength="180" MinHeight="76" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" AutomationProperties.Name="Preset purpose" />
+            <UniformGrid Columns="2" Margin="0,6,0,0">
+                <StackPanel Margin="0,6,12,6"><TextBlock Text="Center frequency (MHz)" Foreground="{StaticResource Muted}" Margin="0,0,0,6" /><TextBox Text="{Binding Frequency, UpdateSourceTrigger=PropertyChanged}" FontFamily="Consolas" AutomationProperties.Name="Preset center frequency" /></StackPanel>
+                <StackPanel Margin="0,6,0,6"><TextBlock Text="Sample rate (MS/s)" Foreground="{StaticResource Muted}" Margin="0,0,0,6" /><ComboBox ItemsSource="{Binding SampleRates}" SelectedItem="{Binding SampleRate}" AutomationProperties.Name="Preset sample rate" /></StackPanel>
+                <StackPanel Margin="0,6,12,6"><TextBlock Text="RF bandwidth (MHz)" Foreground="{StaticResource Muted}" Margin="0,0,0,6" /><TextBox Text="{Binding Bandwidth, UpdateSourceTrigger=PropertyChanged}" FontFamily="Consolas" AutomationProperties.Name="Preset RF bandwidth" /></StackPanel>
+                <StackPanel Margin="0,6,0,6"><TextBlock Text="Manual gain (dB)" Foreground="{StaticResource Muted}" Margin="0,0,0,6" /><TextBox Text="{Binding Gain, UpdateSourceTrigger=PropertyChanged}" FontFamily="Consolas" AutomationProperties.Name="Preset manual gain" /></StackPanel>
+            </UniformGrid>
+            <Border Background="{StaticResource Graphite}" BorderBrush="{StaticResource Red}" BorderThickness="1" Padding="9" Margin="0,8,0,0" Visibility="{Binding Error, Converter={StaticResource StringVisibility}}"><TextBlock Text="{Binding Error}" Foreground="{StaticResource Red}" AutomationProperties.LiveSetting="Assertive" /></Border>
+            <Border BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0" Margin="0,18,0,0" Padding="0,15,0,0"><DockPanel><TextBlock Text="RX / SIMULATED ACQUISITION" Style="{StaticResource Kicker}" VerticalAlignment="Center" /><Button DockPanel.Dock="Right" Content="Save preset" Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}" IsDefault="True" AutomationProperties.Name="Save experimental preset" /></DockPanel></Border>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

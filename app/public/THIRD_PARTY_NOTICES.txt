@@ -1,0 +1,18 @@
+SKNY LABS — PLUTO CONTROL
+Third-Party Notices — build SKNY-WEB-20261222.1
+
+The SKNY wordmark and geometric RF/waveform icon are original assets created for this application. No authentic SKNY logo asset was available in the supplied workspace.
+
+OPEN-SOURCE COMPONENTS
+
+React and React DOM — MIT License
+Vite — MIT License
+Tailwind CSS — MIT License
+Radix UI primitives — MIT License
+Lucide React icons — ISC License
+IBM Plex Sans and IBM Plex Mono — SIL Open Font License 1.1
+@radix-ui/react-dialog — MIT License
+
+License texts supplied by the installed packages are included in ./licenses/ where available. Additional transitive dependencies retain their respective notices in the package manager metadata and installed package files.
+
+No third-party photographs, stock artwork, or externally sourced brand marks are used.

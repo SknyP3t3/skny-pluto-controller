@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.17763.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>SKNY.PlutoControl</AssemblyName>
+    <RootNamespace>SKNY.PlutoControl</RootNamespace>
+    <ApplicationIcon>Assets\SknyLabs.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>0.1.0</Version>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
+    <InformationalVersion>0.1.0+SKNY-WPF-20261222.1</InformationalVersion>
+    <Product>SKNY Pluto Control</Product>
+    <Company>SKNY Labs</Company>
+    <Copyright>Copyright © 2026 SKNY Labs</Copyright>
+    <AssemblyTitle>SKNY Labs PlutoSDR and SDRangel Control Center</AssemblyTitle>
+    <Description>SKNY Labs PlutoSDR and SDRangel Control Center</Description>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\SknyLabs.png" />
+    <Resource Include="Assets\SknyLabs.ico" />
+    <Content Include="THIRD_PARTY_NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

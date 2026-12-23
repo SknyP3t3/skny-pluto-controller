@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SKNY.PlutoControl", "SKNY.PlutoControl\SKNY.PlutoControl.csproj", "{DE4A9C33-B038-4334-9771-8C4E4415C1B5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SKNY.PlutoControl.Tests", "SKNY.PlutoControl.Tests\SKNY.PlutoControl.Tests.csproj", "{28FC21BB-40EB-40B5-AEA8-85AA80283431}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DE4A9C33-B038-4334-9771-8C4E4415C1B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DE4A9C33-B038-4334-9771-8C4E4415C1B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DE4A9C33-B038-4334-9771-8C4E4415C1B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DE4A9C33-B038-4334-9771-8C4E4415C1B5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{28FC21BB-40EB-40B5-AEA8-85AA80283431}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{28FC21BB-40EB-40B5-AEA8-85AA80283431}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{28FC21BB-40EB-40B5-AEA8-85AA80283431}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{28FC21BB-40EB-40B5-AEA8-85AA80283431}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

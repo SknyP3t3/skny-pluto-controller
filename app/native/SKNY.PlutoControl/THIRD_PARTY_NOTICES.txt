@@ -1,0 +1,30 @@
+SKNY LABS — PLUTO CONTROL
+Native Windows build SKNY-WPF-20261222.1
+Copyright © 2026 SKNY Labs
+
+BRANDING
+The square SKNY Labs artwork was supplied by the application owner and is used without substitution or regeneration. Multi-resolution icons and installer canvases are derived from that supplied artwork while preserving aspect ratio.
+
+APPLICATION SOURCE AND LICENSE
+Repository: local source repository only; no public repository URL has been established.
+Application open-source license: not yet established. No public-release rights are implied by this notice file.
+
+OPEN-SOURCE RUNTIME COMPONENTS
+Microsoft .NET 8 Runtime and Windows Presentation Foundation — MIT License.
+Copyright (c) .NET Foundation and contributors.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+PACKAGING AND DEVELOPMENT TOOLS
+Inno Setup — Inno Setup License. Used as a build tool; its installer support is subject to its own license. See https://jrsoftware.org/isinfo.php.
+xUnit.net — Apache License 2.0 and other included xUnit licenses. Test-only dependency; not shipped in the application package.
+Microsoft Windows SDK components retain their respective notices.
+
+FONTS
+The native interface references Segoe UI and Consolas as operating-system fonts. Font files are not redistributed by this application.
+
+No third-party photographs or stock artwork are included.

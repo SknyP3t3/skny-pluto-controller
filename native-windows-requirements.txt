@@ -1,0 +1,170 @@
+Yes. Proceed with the native Windows shell now, using the established SKNY executable and installer identity. Turn the existing SKNY Pluto Control GUI into a complete native Windows desktop program without changing its approved visual design, branding, or functionality.
+
+This is an implementation stage, not another planning stage. Do not stop after proposing an architecture or creating an empty shell.
+
+1. PRESERVE THE EXISTING GUI
+
+- Inspect the current implementation and identify its working UI, branding assets, services, device adapters, preset system, and external-tool integrations.
+- Preserve the existing layout, colors, typography, spacing, spectrum presentation, preset organization, icons, and SKNY RF identity.
+- Preserve all working behavior: device detection, connection, RX controls, presets, spectrum display, recording, tool launching, settings, logs, and safety controls.
+- Do not replace working hardware functionality with simulated output.
+- Do not introduce a redesigned interface merely because the shell technology is changing.
+- Where the current GUI is only a mockup, implement the underlying behavior honestly and label anything that remains simulated.
+- Keep the application local-first. Core device control must not depend on a website, cloud account, or remote service.
+
+2. NATIVE WINDOWS IMPLEMENTATION
+
+- Target Windows 10/11 x64.
+- Use C#/.NET 8 WPF with a maintainable MVVM structure unless the current project is already implemented in another genuinely native Windows framework that can satisfy the requirements.
+- If the existing GUI is HTML, browser-based, Electron, Tauri, or WebView2-based, reproduce it using native WPF/XAML controls while maintaining the same appearance and workflows.
+- Do not simply place the existing web page inside WebView2 and call that a native application.
+- If the existing project is already native WPF, retain and improve it rather than rewriting it unnecessarily.
+- Separate the UI from device control, preset validation, process management, configuration, recording, and logging so the existing logic remains testable.
+- Produce a self-contained x64 Release build so users do not need to install the .NET SDK. Handle any required Desktop Runtime dependency explicitly if the build is not self-contained.
+
+The native window must support:
+
+- Standard minimize, maximize, restore, resize, and close behavior
+- Per-monitor DPI awareness
+- Correct scaling at 100%, 125%, and 150%
+- Multi-monitor use
+- Remembered window size and position
+- Keyboard navigation and accessible control labels
+- Single-instance behavior, with a second launch focusing the existing instance
+- Graceful handling of unhandled exceptions and diagnostic logging
+- Clean shutdown of RX/TX streams, device handles, and supervised external processes
+
+Do not require administrator privileges for normal operation. Use an application manifest with asInvoker execution and PerMonitorV2 DPI awareness.
+
+3. OFFICIAL SKNY RF BRANDING
+
+Use the supplied official assets:
+
+- 8552.jpg — horizontal SKNY RF / SKNY Labs logo
+- 8551.jpg — square SKNY RF emblem
+
+Do not substitute or regenerate the logos.
+
+Apply them to:
+
+- Main-window header
+- Startup/splash screen, if present
+- About dialog
+- Executable icon
+- Window title-bar icon
+- Taskbar and Alt-Tab icon
+- Start Menu shortcut
+- Installer and uninstaller
+- Optional desktop shortcut
+- Documentation and build output where appropriate
+
+Derive a multi-resolution ICO from the square emblem and use the horizontal artwork for wide branded areas. Preserve aspect ratio and legibility. Store resources inside the repository and load them through relative application resources, never absolute development-machine paths.
+
+4. EXECUTABLE AND WINDOWS IDENTITY
+
+Use this identity consistently:
+
+- Product: SKNY Pluto Control
+- Full title: SKNY LABS — PLUTO CONTROL
+- Publisher/Company: SKNY Labs
+- Assembly name: SKNY.PlutoControl
+- Executable: SKNY.PlutoControl.exe
+- Installer: SKNY-Pluto-Control-Setup.exe
+- Portable package: SKNY-Pluto-Control-Portable.zip
+- Install directory: SKNY Labs\SKNY Pluto Control
+- Start Menu folder: SKNY Labs\SKNY Pluto Control
+- File description: SKNY Labs PlutoSDR and SDRangel Control Center
+- Suggested AppUserModelID: SKNYLabs.SKNYPlutoControl
+
+Set the assembly, file, product, and informational versions consistently. Include the current copyright year and SKNY Labs attribution. Ensure no default .NET icon, temporary product name, development publisher, or placeholder metadata remains.
+
+The About page must show the actual application version, build identifier, device/integration versions where available, repository location, license, third-party notices, and an honest distinction between implemented, simulated, and hardware-validated features.
+
+5. NATIVE INSTALLER
+
+Create a real installer using WiX Toolset, Inno Setup, or another suitable established Windows packaging tool.
+
+The installer must:
+
+- Produce SKNY-Pluto-Control-Setup.exe
+- Prefer per-user installation without elevation where practical
+- Install the actual self-contained application and all required resources
+- Create a Start Menu shortcut
+- Offer an optional desktop shortcut
+- Use the official SKNY RF icon and horizontal branding without distortion
+- Display SKNY Labs as publisher
+- Include license and third-party notices
+- Detect and handle an existing installation correctly
+- Support repair or upgrade behavior where practical
+- Provide a proper Windows uninstall entry
+- Remove installed binaries on uninstall while asking before deleting user presets, recordings, logs, or configuration
+- Avoid installing Windows services, drivers, startup entries, or background processes unless separately approved
+
+Also create the portable ZIP. Both packages must contain the same application version.
+
+Do not claim the executable or installer is digitally signed unless a real signing certificate was used. If unsigned, state that plainly in the build report and documentation.
+
+6. CONFIGURATION AND LOCAL DATA
+
+Use appropriate per-user Windows locations rather than writing settings beside the executable:
+
+- Configuration and user presets: %APPDATA%\SKNY Labs\SKNY Pluto Control
+- Logs and diagnostics: %LOCALAPPDATA%\SKNY Labs\SKNY Pluto Control
+- Recordings: a user-selected folder with a sensible documented default
+
+Preserve existing user configuration during upgrades. Handle corrupted configuration safely without crashing or silently resetting everything.
+
+7. DEVICE AND SAFETY BEHAVIOR
+
+Preserve the existing safety contract:
+
+- Start in RX-only mode
+- Never transmit on startup or when selecting a preset
+- Keep TX separately armed and confirmed
+- Stop streams before switching engines or retuning where required
+- Prevent SDRangel and the native application from owning the same device simultaneously
+- Handle device disconnects and busy errors without freezing the UI
+- Release all device handles and child processes on exit
+- Perform hardware and process operations asynchronously so the interface remains responsive
+
+8. BUILD AND VALIDATION
+
+Build and test the native shell through the complete workflow:
+
+1. Build from a clean checkout.
+2. Launch SKNY.PlutoControl.exe directly.
+3. Verify every window and existing GUI workflow.
+4. Compare the native interface with the existing GUI using real screenshots.
+5. Inspect the header, About page, taskbar icon, executable properties, installer pages, and shortcuts.
+6. Install into a clean test location using the generated installer.
+7. Launch from the Start Menu rather than the development environment.
+8. Test upgrade/reinstall and uninstall behavior.
+9. Test portable-package startup.
+10. Run automated tests and document physical-hardware tests separately from simulation.
+
+Check at minimum 1280×720 and 1920×1080, plus 100%, 125%, and 150% scaling where available. There must be no clipped controls, missing images, dead buttons, unreadable text, or inaccessible safety controls.
+
+9. GIT COMMIT AND HANDOFF
+
+- Do not publish a public GitHub release during this stage.
+- Do not commit build outputs, installer binaries, recordings, logs, secrets, or local user settings to source history.
+- Inspect the complete diff before committing.
+- Commit the native-shell and packaging source separately with:
+
+  feat(windows): add native SKNY desktop shell and installer identity
+
+- Leave the repository ready for the subsequent documented open-source release stage.
+
+Finish with:
+
+- Native-shell implementation summary
+- Exact source and build-output locations
+- Executable and installer versions
+- Installer and portable-package locations
+- Test results
+- Screenshot-based GUI comparison results
+- Physical-hardware validation results, if performed
+- Any functionality still simulated or incomplete
+- Any remaining installation or runtime limitations
+
+The final result must be the same SKNY RF-branded GUI delivered as a genuine, installable native Windows program—not a separate mockup, browser shortcut, or repackaged demonstration.
