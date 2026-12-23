@@ -48,7 +48,7 @@ The two authoritative SKNY RF originals and all derived assets are under `assets
 
 Public repository: [SknyP3t3/skny-pluto-controller](https://github.com/SknyP3t3/skny-pluto-controller).
 
-The application open-source license has not been established. Public repository visibility does not grant application open-source rights.
+The SKNY Pluto Control application source is licensed under the MIT License. See `LICENSE` for the complete license text.
 
 Original branding remains attributable to SKNY Labs. A software open-source license does not automatically grant permission to use the SKNY name or logos to imply endorsement, affiliation, or an official derivative release. See `NOTICE` and `assets/branding/README.md`; this brand notice does not restrict normal use of the open-source code.
 
