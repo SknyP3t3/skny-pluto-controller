@@ -17,5 +17,6 @@
 
 - Documented the unified SKNY RF workflow and added respectful PlutoSDR, libiio, SDRangel, runtime, tooling, and browser-reference acknowledgements with their applicable licenses.
 - Added the public GitHub repository to the documentation, notices, and About page; verified the root README logo loads from GitHub.
+- Recorded functional light/dark GitHub theme checks for README branding, including measured backgrounds, logo dimensions, aspect-ratio preservation, accessibility text, and the remaining screenshot limitation.
 
 No public release or annotated release tag has been created.

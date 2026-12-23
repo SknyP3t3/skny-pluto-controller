@@ -121,6 +121,17 @@ Installer evidence includes all wizard pages, notices, completion, Start Menu la
 
 Display validation was performed at 96 DPI / 100% scaling, at both 1280×720 and 1920×1080. Two monitors were detected. Testing at 125% and 150% scaling and explicit cross-monitor placement/DPI transitions was not performed; these remain validation limitations even though PerMonitorV2 is enabled in the manifest.
 
+## Public GitHub theme checks
+
+The public root README was evaluated with GitHub’s light and dark CSS themes. In both modes, the official logo reported `complete = true`, natural dimensions of 1280×720, and displayed dimensions of 838×471.375, preserving its 16:9 aspect ratio. The accessible alt text was `SKNY RF — SKNY Labs.`
+
+| Theme | Computed GitHub background | Computed color scheme | Result |
+|---|---|---|---|
+| Light | `rgb(255, 255, 255)` | `light` | Logo loaded and geometry preserved |
+| Dark | `rgb(13, 17, 23)` | `dark` | Logo loaded and geometry preserved |
+
+These were DOM-level functional checks, not pixel-level screenshot inspection. Browser control reported the GitHub surface as hidden even while the panel was visible, so no visual-screenshot claim is made. The browser’s original automatic theme setting was restored after the checks.
+
 ## Capability and hardware boundary
 
 Implemented: native WPF interface and navigation, simulated rendering, validated receiver configuration, built-in and persistent custom presets, diagnostic logging/export, single-instance behavior, and simulated TX safety workflow.
